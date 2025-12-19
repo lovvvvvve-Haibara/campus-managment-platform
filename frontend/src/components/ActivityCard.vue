@@ -43,7 +43,7 @@
               {{ isFavorite ? '已收藏' : '收藏' }}
             </el-button>
             <el-button size="small" text type="primary" @click="like">
-              <el-icon><Thumb /></el-icon>
+              <el-icon><Pointer /></el-icon>
               点赞 {{ activity.likes }}
             </el-button>
           </div>
@@ -59,7 +59,7 @@
 <script setup>
 import { computed } from 'vue';
 import dayjs from 'dayjs';
-import { Calendar, CircleCheck, Location, Star, Thumb } from '@element-plus/icons-vue';
+import { Calendar, CircleCheck, Location, Star, Pointer} from '@element-plus/icons-vue';
 import { useActivityStore } from '../stores/activityStore';
 
 const props = defineProps({
