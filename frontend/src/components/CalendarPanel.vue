@@ -48,7 +48,11 @@ import { useActivityStore } from '../stores/activityStore';
 const store = useActivityStore();
 const currentDate = ref(new Date());
 
+<<<<<<< HEAD
 const reminders = computed(() => store.currentUser.value?.reminders || []);
+=======
+const reminders = computed(() => store.state.reminders);
+>>>>>>> codex/design-campus-activity-management-platform
 const reminderActivities = computed(() =>
   reminders.value
     .map((id) => store.getActivityById(id))

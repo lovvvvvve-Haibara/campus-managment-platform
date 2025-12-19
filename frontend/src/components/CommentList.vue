@@ -42,9 +42,14 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 import { reactive, computed } from 'vue';
 import dayjs from 'dayjs';
 import { ElMessage } from 'element-plus';
+=======
+import { reactive } from 'vue';
+import dayjs from 'dayjs';
+>>>>>>> codex/design-campus-activity-management-platform
 import { useActivityStore } from '../stores/activityStore';
 
 const props = defineProps({
@@ -52,7 +57,11 @@ const props = defineProps({
 });
 
 const store = useActivityStore();
+<<<<<<< HEAD
 const comments = computed(() => store.state.comments[props.activityId] || []);
+=======
+const comments = store.state.comments[props.activityId] || [];
+>>>>>>> codex/design-campus-activity-management-platform
 
 const newComment = reactive({
   rating: 5,
@@ -60,6 +69,7 @@ const newComment = reactive({
 });
 
 const submitComment = () => {
+<<<<<<< HEAD
   if (!store.currentUser.value) {
     ElMessage.warning('请登录后再评论');
     return;
@@ -67,6 +77,11 @@ const submitComment = () => {
   if (!newComment.content.trim()) return;
   store.addComment(props.activityId, {
     user: store.currentUser.value.name,
+=======
+  if (!newComment.content.trim()) return;
+  store.addComment(props.activityId, {
+    user: store.state.user.name,
+>>>>>>> codex/design-campus-activity-management-platform
     rating: newComment.rating,
     content: newComment.content.trim(),
   });

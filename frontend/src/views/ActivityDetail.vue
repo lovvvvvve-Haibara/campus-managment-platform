@@ -33,6 +33,7 @@
           </div>
           <div class="cta">
             <el-space>
+<<<<<<< HEAD
               <el-button type="primary" :disabled="remaining <= 0" @click="handleRegister">
                 {{ isRegistered ? '取消报名' : '立即报名' }}
               </el-button>
@@ -41,6 +42,20 @@
               </el-button>
               <el-button plain @click="share">分享</el-button>
               <el-button :type="isReminder ? 'success' : 'info'" plain @click="handleReminder">
+=======
+              <el-button type="primary" :disabled="remaining <= 0" @click="store.toggleRegistration(activity.id)">
+                {{ isRegistered ? '取消报名' : '立即报名' }}
+              </el-button>
+              <el-button type="warning" plain @click="store.toggleFavorite(activity.id)">
+                {{ isFavorite ? '已收藏' : '收藏' }}
+              </el-button>
+              <el-button plain @click="share">分享</el-button>
+              <el-button
+                :type="isReminder ? 'success' : 'info'"
+                plain
+                @click="store.toggleReminder(activity.id)"
+              >
+>>>>>>> codex/design-campus-activity-management-platform
                 {{ isReminder ? '已提醒' : '设置提醒' }}
               </el-button>
             </el-space>
@@ -73,8 +88,13 @@
 </template>
 
 <script setup>
+<<<<<<< HEAD
 import { computed, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+=======
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+>>>>>>> codex/design-campus-activity-management-platform
 import dayjs from 'dayjs';
 import { ElMessage } from 'element-plus';
 import { useActivityStore } from '../stores/activityStore';
@@ -82,12 +102,16 @@ import CommentList from '../components/CommentList.vue';
 
 const store = useActivityStore();
 const route = useRoute();
+<<<<<<< HEAD
 const router = useRouter();
+=======
+>>>>>>> codex/design-campus-activity-management-platform
 const activity = computed(() => store.getActivityById(route.params.id));
 
 const remaining = computed(() =>
   activity.value ? activity.value.capacity - activity.value.registered : 0
 );
+<<<<<<< HEAD
 const isFavorite = computed(() =>
   activity.value && store.currentUser.value
     ? store.currentUser.value.favorites.includes(activity.value.id)
@@ -102,6 +126,14 @@ const isReminder = computed(() =>
   activity.value && store.currentUser.value
     ? store.currentUser.value.reminders.includes(activity.value.id)
     : false
+=======
+const isFavorite = computed(() => (activity.value ? store.state.favorites.includes(activity.value.id) : false));
+const isRegistered = computed(() =>
+  activity.value ? store.state.registrations.includes(activity.value.id) : false
+);
+const isReminder = computed(() =>
+  activity.value ? store.state.reminders.includes(activity.value.id) : false
+>>>>>>> codex/design-campus-activity-management-platform
 );
 
 const countdown = computed(() => {
@@ -115,6 +147,7 @@ const countdown = computed(() => {
 
 const formatDate = (val) => dayjs(val).format('MM月DD日 HH:mm');
 
+<<<<<<< HEAD
 watch(
   () => [store.currentUser.value, activity.value],
   ([user, act]) => {
@@ -153,6 +186,9 @@ const handleReminder = () => {
 
 const share = async () => {
   if (!ensureLogin()) return;
+=======
+const share = async () => {
+>>>>>>> codex/design-campus-activity-management-platform
   const url = window.location.href;
   await navigator.clipboard?.writeText(url);
   ElMessage.success('活动链接已复制，可以分享给同学啦！');
